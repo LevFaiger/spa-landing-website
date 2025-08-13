@@ -5,7 +5,7 @@
 
 'use client';
 
-import { ReactElement, useState } from 'react';
+import { ReactElement, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -18,6 +18,7 @@ export function Navigation(): ReactElement {
   const pathname = usePathname();
   const { t, locale } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   const getLocalizedHref = (href: string, targetLocale?: string) => {
     const currentLocale = targetLocale || locale;
@@ -25,11 +26,38 @@ export function Navigation(): ReactElement {
   };
 
   const navigationItems = [
-    { href: '/', label: t('navigation.home') },
-    { href: '/about', label: t('navigation.about') },
-    { href: '/services', label: t('navigation.services') },
-    { href: '/contact', label: t('navigation.contact') },
+    { href: '#home', label: 'Главная' },
+    { href: '#about', label: 'Кто я' },
+    { href: '#services', label: 'Услуги' },
+    { href: '#contact', label: 'Контакты' },
   ];
+
+  // Active section detection
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: '-80px 0px -50% 0px',
+        threshold: 0
+      }
+    );
+
+    const sections = ['home', 'about', 'services', 'contact'];
+    sections.forEach((sectionId) => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const switchLanguage = (newLocale: string) => {
     // Remove current locale prefix and add new one
@@ -41,8 +69,17 @@ export function Navigation(): ReactElement {
     window.location.href = targetPath;
   };
 
+  const handleSmoothScroll = (href: string) => {
+    const targetId = href.substring(1); // Remove #
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+    setIsMobileMenuOpen(false); // Close mobile menu on navigation
+  };
+
   return (
-    <nav className="bg-white shadow-sm px-4 py-4">
+    <nav className="fixed top-0 left-0 right-0 bg-white shadow-sm px-4 py-4 z-50">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href={getLocalizedHref('/')} className="text-2xl font-bold text-brand-primary">
           {t('hero.name')}
@@ -51,18 +88,18 @@ export function Navigation(): ReactElement {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6">
           {navigationItems.map((item) => (
-            <Link
+            <button
               key={item.href}
-              href={getLocalizedHref(item.href)}
+              onClick={() => handleSmoothScroll(item.href)}
               className={cn(
                 'font-medium transition-colors',
-                pathname === getLocalizedHref(item.href)
+                activeSection === item.href.substring(1)
                   ? 'text-brand-primary'
                   : 'text-text-secondary hover:text-brand-primary'
               )}
             >
               {item.label}
-            </Link>
+            </button>
           ))}
           
           {/* Language Switcher */}
@@ -142,19 +179,18 @@ export function Navigation(): ReactElement {
         <div className="md:hidden bg-white border-t border-gray-200">
           <div className="px-4 py-2 space-y-1">
             {navigationItems.map((item) => (
-              <Link
+              <button
                 key={item.href}
-                href={getLocalizedHref(item.href)}
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={() => handleSmoothScroll(item.href)}
                 className={cn(
-                  'block px-3 py-2 rounded-md text-base font-medium transition-colors',
-                  pathname === getLocalizedHref(item.href)
+                  'block w-full text-left px-3 py-2 rounded-md text-base font-medium transition-colors',
+                  activeSection === item.href.substring(1)
                     ? 'text-brand-primary bg-brand-primary/5'
                     : 'text-text-secondary hover:text-brand-primary hover:bg-gray-50'
                 )}
               >
                 {item.label}
-              </Link>
+              </button>
             ))}
             
           </div>

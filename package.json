@@ -1,11 +1,11 @@
 {
-  "name": "landing-website-svetlana-radchenko",
+  "name": "spa-landing-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing website for Svetlana Radchenko - Financial Expert",
+  "description": "Single Page Application Landing Website",
   "author": "FinModelGuru",
   "scripts": {
-    "dev": "next dev -p 3876",
+    "dev": "next dev -p 3886",
     "build": "next build",
     "start": "npx serve@latest out -s -l tcp://0.0.0.0:${PORT:-8080}",
     "export": "next build",

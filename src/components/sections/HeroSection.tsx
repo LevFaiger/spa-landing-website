@@ -14,6 +14,8 @@ import { useTranslation } from '@/hooks/useTranslation';
 export interface HeroSectionProps {
   /** Additional CSS classes */
   className?: string;
+  /** Section ID for navigation anchors */
+  id?: string;
 }
 
 /**
@@ -28,11 +30,11 @@ export interface HeroSectionProps {
  * <HeroSection className="custom-hero-styles" />
  * ```
  */
-export function HeroSection({ className }: HeroSectionProps): ReactElement {
+export function HeroSection({ className, id = "home" }: HeroSectionProps): ReactElement {
   const { t } = useTranslation();
   
   return (
-    <section className={cn(
+    <section id={id} className={cn(
       'min-h-[70vh] flex items-center justify-center px-4 py-16 bg-bg-primary',
       className
     )}>
