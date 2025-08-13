@@ -26,10 +26,10 @@ export function Navigation(): ReactElement {
   };
 
   const navigationItems = [
-    { href: '#home', label: 'Главная' },
-    { href: '#about', label: 'Кто я' },
-    { href: '#services', label: 'Услуги' },
-    { href: '#contact', label: 'Контакты' },
+    { href: '#home', label: t('navigation.home') },
+    { href: '#about', label: t('navigation.about') },
+    { href: '#services', label: t('navigation.services') },
+    { href: '#contact', label: t('navigation.contact') },
   ];
 
   // Active section detection

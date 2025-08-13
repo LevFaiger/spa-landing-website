@@ -24,6 +24,10 @@
   "about": {
     "title": "About Me & How I Can Help",
     "intro": "Finance practitioner with 26+ years of experience in financial management and project development. Ex-CFO of Bioprocess Group and Irish public company Ovoca Bio plc, PhD in Economics, mentor, lecturer and expert at the 'Towards Change' foundation. Consultant for accelerators, universities, international programs and moderator of events at Zarubezhexpo.",
+    "paragraph1": "Finance practitioner with 26+ years of experience in financial management and project development. Ex-CFO of Bioprocess Group and Irish public company Ovoca Bio plc, PhD in Economics, mentor, lecturer and expert at the 'Towards Change' foundation. Consultant for accelerators, universities, international programs and moderator of events at Zarubezhexpo.",
+    "paragraph2": "For over 15 years, I have been supporting venture and technology projects. My expertise is building sustainable financial architecture for businesses and strategic development.",
+    "paragraph3": "I get personally involved in a project if it's really needed. I have systematic and unconventional thinking — I help you look at business differently, see and analyze opportunities. In complex multi-faceted tasks, I involve proven experts.",
+    "paragraph4": "My deep conviction: A financial model helps you see how a business can develop. But it's not just a projection — it's a way to think ahead, see risks and opportunities. To understand means to control.",
     "facts": {
       "title": "Facts backed by experience, depth and approach",
       "experience": "26+ years of finance experience",
@@ -32,6 +36,9 @@
       "projectsDesc": "Proven expertise and practical results",
       "approach": "Boutique approach",
       "approachDesc": "Personal involvement, individual solutions, small team of experts"
+    },
+    "partners": {
+      "title": "Partners and Clients"
     },
     "cta": {
       "title": "Ready to discuss your project?",
@@ -44,25 +51,141 @@
     "subtitle": "Three areas of work for your business development",
     "training": {
       "title": "1. Training",
-      "subtitle": "Making complex things understandable"
+      "subtitle": "Making complex things understandable",
+      "course": {
+        "title": "Online course \"5 Steps to Financial Model\"",
+        "description": "Workshop for entrepreneurs, startuppers and managers. Learn to build a financial model from scratch — together, understanding the logic and achieving clarity. Step-by-step videos, assignments and methodology that can be applied to any business."
+      },
+      "workshops": {
+        "title": "Workshops and lectures",
+        "description": "Live events (online and offline) where we analyze real cases and learn to \"see\" business in numbers. For accelerators, teams and development programs."
+      },
+      "courses": {
+        "title": "Creating training courses (RU/EN)",
+        "description": "I develop educational programs for universities, accelerators, entrepreneurship schools — from idea to launch. Experience in preparing courses in Russian and English."
+      },
+      "details": "More about training",
+      "collapse": "Collapse",
+      "expanded": {
+        "formats_title": "Training Formats",
+        "stepik_course": {
+          "title": "Online workshop course \"5 Steps to Financial Model\" on Stepik.org platform",
+          "features": {
+            "videos": "Video lessons, quiz questions, homework assignments",
+            "methodology": "Step-by-step methodology"
+          },
+          "description": "You will learn how to properly digitize business or projects and develop flexible financial models. You will understand the approach to building financial models, which will allow you to make calculations for any new idea.",
+          "benefit": "💡 You can complete it at your own pace. Result — your own working model.",
+          "link_text": "Go to Stepik.org course"
+        },
+        "pricing": {
+          "title": "Formats and Pricing",
+          "format_header": "Format",
+          "conditions_header": "Conditions",
+          "price_header": "Price",
+          "online_course": "Online course",
+          "recorded": "Pre-recorded",
+          "online_price": "2,000 ₽/course",
+          "group_workshop": "Group workshop (5 sessions of 1 hour each)",
+          "group_min": "from 5 people",
+          "group_price": "from 13,000 ₽/participant",
+          "individual": "Individual format",
+          "by_agreement": "By agreement",
+          "individual_price": "from 15,000 ₽/hour"
+        },
+        "cta": {
+          "title": "Financial model is a colossal internal resource for business development. Want to learn how to create and use it?",
+          "button": "I want to learn to build models"
+        }
+      }
     },
     "consulting": {
       "title": "2. Financial Consulting & Mentoring",
-      "subtitle": "Diving into the essence of business and providing support for growth"
+      "subtitle": "I dive into the essence of business and provide support for growth",
+      "modeling": {
+        "title": "Financial Modeling",
+        "description": "Development from scratch from concept to calculations, scenario analysis, key metrics, identifying growth points. You get a tool that helps make decisions."
+      },
+      "audit": {
+        "title": "Financial Model Audit",
+        "description": "Checking financial models: logic, calculations, scenarios, recommendations for improvement. You will gain confidence in understanding your business's financial results."
+      },
+      "business_plan": {
+        "title": "Business Plan Preparation",
+        "description": "Development of a complete business plan for new or existing business in accordance with set goals."
+      },
+      "investment": {
+        "title": "Investment and M&A Deal Preparation",
+        "description": "Help in packaging the project to attract investment: model, pitch, arguments, deal structure. I know what questions you'll be asked — and how to answer them."
+      },
+      "mentoring": {
+        "title": "Mentoring and Strategic Support",
+        "description": "Format of dialogue and joint work. You get feedback, a \"clear head\" and help in structuring tasks, plans and decisions."
+      },
+      "details": "More about consulting",
+      "collapse": "Collapse",
+      "expanded": {
+        "intro_paragraph1": "I work with entrepreneurs for whom it's important to understand the financial side of business: see and feel their numbers, understand potential, to ultimately influence results.",
+        "intro_paragraph2": "Each request is unique — and so is the solution. I get personally involved, and when necessary, I engage a narrow circle of experts.",
+        "formats_title": "Work Formats",
+        "services": {
+          "modeling": {
+            "title": "1. Financial Modeling",
+            "items": [
+              "Building a model from scratch according to Client's request with necessary detail and analytics",
+              "Key metrics corresponding to goals, interpretation, identifying growth points, determining opportunities",
+              "Scenario analysis and search for effective solutions"
+            ],
+            "result": "You get a tool that provides a foundation for confident actions"
+          },
+          "audit": {
+            "title": "2. Financial Model Audit",
+            "items": [
+              "Checking the logic of financial model and validity of assumptions",
+              "Finding weak points and calculation errors",
+              "Conclusion based on financial model evaluation results, recommendations for improvement"
+            ],
+            "result": "You get additional confidence in decision-making, before negotiations and attracting investments"
+          },
+          "business_planning": {
+            "title": "3. Business Planning",
+            "items": [
+              "Preparation of a comprehensive Project business plan",
+              "Depending on Client's goal (decision on project implementation, fundraising, determining development strategy) creating an individual business plan structure, more detailed elaboration of separate sections, special additions",
+              "Formation of detailed evidence base for assumptions used in creating financial model, development of operational plan"
+            ],
+            "result": "You get a ready document that can be provided to stakeholders: partners, investors, government structures"
+          }
+        }
+      }
     },
     "cfo": {
       "title": "3. Independent Director / Chief Financial Officer",
-      "subtitle": "CFO as owner's partner. I'll build financial architecture of the business and help implement effective deals"
+      "subtitle": "CFO as an owner's partner. I will build the financial architecture of business and help implement effective deals",
+      "project_cfo": {
+        "title": "Project Financial Director",
+        "description": "I participate as an outsourced CFO — building management accounting, planning, control, working with metrics. I connect either specifically or for the long term. I help the team see growth points, resources and manageable risks. From numbers — to actions."
+      },
+      "deals": {
+        "title": "Deal Support",
+        "description": "We will prepare the project for investment, develop strategy and deal structure. I work in the company's interests — from idea to deal closure."
+      },
+      "board": {
+        "title": "Independent Director, Member of Expert and Advisory Boards",
+        "description": "I participate in strategic management, providing objective assessment, protecting company interests and supporting key decision-making."
+      },
+      "details": "More about business support",
+      "collapse": "Collapse"
     }
   },
   "contact": {
-    "title": "Contact",
+    "title": "Contact Block",
     "subtitle": "Ready to discuss your project? Contact me in a convenient way",
     "form": {
       "title": "Submit Request",
-      "name": "Name",
-      "email": "Email",
-      "message": "Request",
+      "name": "Name *",
+      "email": "Email *",
+      "message": "Request *", 
       "namePlaceholder": "Enter your name",
       "emailPlaceholder": "Enter your email",
       "messagePlaceholder": "Describe your request or task",
@@ -71,7 +194,10 @@
     },
     "qr": {
       "title": "QR codes for quick access",
-      "scanText": "Scan QR code"
+      "scanText": "Scan QR code",
+      "linkedin": "LinkedIn",
+      "telegram": "Telegram",
+      "email": "Email"
     },
     "direct": {
       "title": "Direct Contact",

@@ -3,9 +3,12 @@
  * @module components/sections/AboutSection
  */
 
+'use client';
+
 import { ReactElement } from 'react';
 import Image from 'next/image';
 import { ConsultationButton } from '@/components/forms/ConsultationButton';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface AboutSectionProps {
   id?: string;
@@ -15,13 +18,15 @@ interface AboutSectionProps {
  * About section component - extracted from about page with real content
  */
 export function AboutSection({ id = "about" }: AboutSectionProps): ReactElement {
+  const { t } = useTranslation();
+  
   return (
     <section id={id} className="bg-bg-primary">
       <div className="max-w-4xl mx-auto px-4 py-16">
         {/* Hero Section */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-brand-primary mb-6">
-            Кто я и чем могу быть полезна
+            {t('about.title')}
           </h2>
         </div>
 
@@ -29,27 +34,19 @@ export function AboutSection({ id = "about" }: AboutSectionProps): ReactElement 
         <div className="prose prose-lg mx-auto mb-16">
           <div className="space-y-6 text-text-primary">
             <p className="text-lg leading-relaxed">
-              Финансист-практик, 26+ лет опыта в управлении финансами и развитии проектов. 
-              Ex-CFO группы компаний «Биопроцесс» и публичной ирландской компании Ovoca Bio plc, 
-              к.э.н., ментор, преподаватель и эксперт фонда «Навстречу переменам». 
-              Консультант акселераторов, вузов, международных программ и модератор мероприятий Зарубежэкспо.
+              {t('about.paragraph1')}
             </p>
             
             <p className="text-lg leading-relaxed">
-              Более 15 лет сопровождаю венчурные и технологические проекты. 
-              Моя экспертиза — построение устойчивой финансовой архитектуры бизнеса и стратегическое развитие.
+              {t('about.paragraph2')}
             </p>
             
             <p className="text-lg leading-relaxed">
-              Включаюсь в проект лично, если это действительно нужно. 
-              Обладаю системным и нестандартным мышлением — помогаю иначе взглянуть на бизнес, 
-              увидеть и проанализировать возможности. В сложных многоплановых задачах подключаю проверенных экспертов.
+              {t('about.paragraph3')}
             </p>
             
             <p className="text-lg leading-relaxed">
-              Моё глубокое убеждение: Финансовая модель помогает увидеть, как может развиваться бизнес. 
-              Но это не просто проекция — это способ подумать вперёд, увидеть риски и возможности. 
-              Понять — значит управлять.
+              {t('about.paragraph4')}
             </p>
           </div>
         </div>
@@ -65,10 +62,10 @@ export function AboutSection({ id = "about" }: AboutSectionProps): ReactElement 
             <div className="p-6 bg-white rounded-xl shadow-sm border border-gray-100">
               <div>
                 <h4 className="font-bold text-brand-primary text-xl mb-2">
-                  26+ лет опыта в финансах
+                  {t('about.facts.experience')}
                 </h4>
                 <p className="text-text-secondary">
-                  Системный взгляд и зрелость в управлении финансами
+                  {t('about.facts.experienceDesc')}
                 </p>
               </div>
             </div>
@@ -77,10 +74,10 @@ export function AboutSection({ id = "about" }: AboutSectionProps): ReactElement 
             <div className="p-6 bg-white rounded-xl shadow-sm border border-gray-100">
               <div>
                 <h4 className="font-bold text-brand-primary text-xl mb-2">
-                  100+ реализованных проектов
+                  {t('about.facts.projects')}
                 </h4>
                 <p className="text-text-secondary">
-                  Проверенная экспертность и практический результат
+                  {t('about.facts.projectsDesc')}
                 </p>
               </div>
             </div>
@@ -89,10 +86,10 @@ export function AboutSection({ id = "about" }: AboutSectionProps): ReactElement 
             <div className="p-6 bg-white rounded-xl shadow-sm border border-gray-100">
               <div>
                 <h4 className="font-bold text-brand-primary text-xl mb-2">
-                  Бутиковый подход
+                  {t('about.facts.approach')}
                 </h4>
                 <p className="text-text-secondary">
-                  Личное вовлечение, индивидуальные решения, небольшая команда экспертов
+                  {t('about.facts.approachDesc')}
                 </p>
               </div>
             </div>
@@ -103,10 +100,10 @@ export function AboutSection({ id = "about" }: AboutSectionProps): ReactElement 
         <div className="text-center mb-16">
           <div className="max-w-2xl mx-auto">
             <h4 className="text-2xl font-bold text-brand-primary mb-6">
-              Готовы обсудить ваш проект?
+              {t('about.cta.title')}
             </h4>
             <p className="text-lg text-text-secondary mb-8">
-              Расскажите о задачах вашего бизнеса, и я помогу найти оптимальные решения
+              {t('about.cta.description')}
             </p>
             <ConsultationButton
               sourcePage="about"

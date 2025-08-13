@@ -8,6 +8,7 @@
 import { ReactElement, useState } from 'react';
 import Image from 'next/image';
 import { ConsultationButton } from '@/components/forms/ConsultationButton';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface ServicesSectionProps {
   id?: string;
@@ -17,6 +18,7 @@ interface ServicesSectionProps {
  * Services section component with accordion expandable details
  */
 export function ServicesSection({ id = "services" }: ServicesSectionProps): ReactElement {
+  const { t } = useTranslation();
   const [expandedService, setExpandedService] = useState<string | null>(null);
 
   const toggleService = (serviceId: string) => {
@@ -29,10 +31,10 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
         {/* Hero Section */}
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-brand-primary mb-6">
-            Услуги
+            {t('services.title')}
           </h2>
           <p className="text-xl text-text-secondary max-w-3xl mx-auto">
-            Три направления работы для развития вашего бизнеса
+            {t('services.subtitle')}
           </p>
         </div>
 
@@ -44,10 +46,10 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
             <div className="mb-6">
               <div>
                 <h3 className="text-3xl font-bold text-brand-primary mb-2">
-                  1. Обучение
+                  {t('services.training.title')}
                 </h3>
                 <p className="text-lg text-brand-primary font-medium">
-                  Делаю сложное понятным
+                  {t('services.training.subtitle')}
                 </p>
               </div>
             </div>
@@ -56,30 +58,30 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
               {/* Онлайн-курс */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Онлайн-курс «5 шагов к финансовой модели»
+                  {t('services.training.course.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Практикум для предпринимателей, стартаперов и менеджеров. Учимся строить финансовую модель с нуля — вместе, понимая логику и добиваясь ясности. Пошаговые видео, задания и методика, которую можно применять к любому бизнесу.
+                  {t('services.training.course.description')}
                 </p>
               </div>
 
               {/* Воркшопы и лекции */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Воркшопы и лекции
+                  {t('services.training.workshops.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Живые мероприятия (онлайн и офлайн), где мы разбираем реальные кейсы и учимся «видеть» бизнес в цифрах. Для акселераторов, команд и программ развития.
+                  {t('services.training.workshops.description')}
                 </p>
               </div>
 
               {/* Создание обучающих курсов */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Создание обучающих курсов (RU/EN)
+                  {t('services.training.courses.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Разрабатываю образовательные программы для вузов, акселераторов, школ предпринимательства — от идеи до запуска. Есть опыт подготовки курсов на русском и английском языке.
+                  {t('services.training.courses.description')}
                 </p>
               </div>
 
@@ -88,7 +90,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                   onClick={() => toggleService('training')}
                   className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors duration-200"
                 >
-                  {expandedService === 'training' ? 'Свернуть' : 'Подробнее об обучении'}
+                  {expandedService === 'training' ? t('services.training.collapse') : t('services.training.details')}
                 </button>
               </div>
 
@@ -99,7 +101,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                 {expandedService === 'training' && (
                   <div className="pt-8 border-t border-gray-200 mt-8">
                     <h4 className="text-2xl font-bold text-brand-primary mb-6">
-                      Форматы обучения
+                      {t('services.training.expanded.formats_title')}
                     </h4>
                     
                     <div className="space-y-8">
@@ -107,7 +109,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                       <div className="bg-gray-50 rounded-xl p-6">
                         <div className="mb-4">
                           <h5 className="text-xl font-bold text-brand-primary mb-2">
-                            Онлайн курс-практикум «5 шагов к финансовой модели» на платформе Stepik.org
+                            {t('services.training.expanded.stepik_course.title')}
                           </h5>
                         </div>
                         
@@ -128,21 +130,20 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                             <ul className="space-y-2 text-text-primary">
                               <li className="flex items-start gap-2">
                                 <span className="text-brand-primary">•</span>
-                                Видео-уроки, проверочные вопросы, домашние задания
+                                {t('services.training.expanded.stepik_course.features.videos')}
                               </li>
                               <li className="flex items-start gap-2">
                                 <span className="text-brand-primary">•</span>
-                                Пошаговая методика
+                                {t('services.training.expanded.stepik_course.features.methodology')}
                               </li>
                             </ul>
                             
                             <p className="text-text-secondary">
-                              Вы разберетесь, как правильно оцифровывать бизнес или проект и разрабатывать гибкие финансовые модели.
-                              Вы поймете подход к построению финансовой модели, что позволит вам сделать расчеты для любой новой идеи.
+                              {t('services.training.expanded.stepik_course.description')}
                             </p>
                             
                             <p className="text-brand-primary font-medium">
-                              💡 Можно пройти в своём темпе. Итог — собственная рабочая модель.
+                              {t('services.training.expanded.stepik_course.benefit')}
                             </p>
                             
                             <a
@@ -151,7 +152,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                               rel="noopener noreferrer"
                               className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors duration-200"
                             >
-                              Перейти на курс Stepik.org
+                              {t('services.training.expanded.stepik_course.link_text')}
                             </a>
                           </div>
                         </div>
@@ -160,16 +161,16 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                       {/* Форматы и стоимость */}
                       <div className="bg-gray-50 rounded-xl p-6">
                         <h5 className="text-xl font-bold text-brand-primary mb-4">
-                          Форматы и стоимость
+                          {t('services.training.expanded.pricing.title')}
                         </h5>
                         
                         <div className="overflow-x-auto">
                           <table className="w-full">
                             <thead>
                               <tr className="border-b border-gray-200">
-                                <th className="text-left py-4 px-4 font-bold text-brand-primary">Формат</th>
-                                <th className="text-left py-4 px-4 font-bold text-brand-primary">Условия</th>
-                                <th className="text-left py-4 px-4 font-bold text-brand-primary">Цена</th>
+                                <th className="text-left py-4 px-4 font-bold text-brand-primary">{t('services.training.expanded.pricing.format_header')}</th>
+                                <th className="text-left py-4 px-4 font-bold text-brand-primary">{t('services.training.expanded.pricing.conditions_header')}</th>
+                                <th className="text-left py-4 px-4 font-bold text-brand-primary">{t('services.training.expanded.pricing.price_header')}</th>
                               </tr>
                             </thead>
                             <tbody>
@@ -181,21 +182,21 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                                     rel="noopener noreferrer"
                                     className="text-brand-primary hover:underline"
                                   >
-                                    Онлайн-курс
+                                    {t('services.training.expanded.pricing.online_course')}
                                   </a>
                                 </td>
-                                <td className="py-4 px-4 text-text-secondary">В записи</td>
-                                <td className="py-4 px-4 text-brand-primary font-semibold">2 000 ₽/курс</td>
+                                <td className="py-4 px-4 text-text-secondary">{t('services.training.expanded.pricing.recorded')}</td>
+                                <td className="py-4 px-4 text-brand-primary font-semibold">{t('services.training.expanded.pricing.online_price')}</td>
                               </tr>
                               <tr className="border-b border-gray-100">
-                                <td className="py-4 px-4 text-text-primary">Групповой воркшоп (5 встреч по часу)</td>
-                                <td className="py-4 px-4 text-text-secondary">от 5 человек</td>
-                                <td className="py-4 px-4 text-brand-primary font-semibold">от 13 000 ₽/участник</td>
+                                <td className="py-4 px-4 text-text-primary">{t('services.training.expanded.pricing.group_workshop')}</td>
+                                <td className="py-4 px-4 text-text-secondary">{t('services.training.expanded.pricing.group_min')}</td>
+                                <td className="py-4 px-4 text-brand-primary font-semibold">{t('services.training.expanded.pricing.group_price')}</td>
                               </tr>
                               <tr>
-                                <td className="py-4 px-4 text-text-primary">Индивидуальный формат</td>
-                                <td className="py-4 px-4 text-text-secondary">По согласованию</td>
-                                <td className="py-4 px-4 text-brand-primary font-semibold">от 15 000 ₽/час</td>
+                                <td className="py-4 px-4 text-text-primary">{t('services.training.expanded.pricing.individual')}</td>
+                                <td className="py-4 px-4 text-text-secondary">{t('services.training.expanded.pricing.by_agreement')}</td>
+                                <td className="py-4 px-4 text-brand-primary font-semibold">{t('services.training.expanded.pricing.individual_price')}</td>
                               </tr>
                             </tbody>
                           </table>
@@ -205,8 +206,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                       {/* CTA */}
                       <div className="text-center bg-gray-50 rounded-xl p-8">
                         <h5 className="text-xl font-bold text-brand-accent mb-4">
-                          Финансовая модель - колоссальный внутренний ресурс для развития бизнеса. 
-                          Хочешь научиться ее создавать и использовать?
+                          {t('services.training.expanded.cta.title')}
                         </h5>
                         
                         <ConsultationButton
@@ -215,7 +215,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                           size="lg"
                           className="shadow-lg hover:shadow-xl"
                         >
-                          Хочу научиться строить модель
+                          {t('services.training.expanded.cta.button')}
                         </ConsultationButton>
                       </div>
                     </div>
@@ -230,10 +230,10 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
             <div className="mb-6">
               <div>
                 <h3 className="text-3xl font-bold text-brand-primary mb-2">
-                  2. Финансовый консалтинг и менторство
+                  {t('services.consulting.title')}
                 </h3>
                 <p className="text-lg text-brand-primary font-medium">
-                  Погружаюсь в суть бизнеса и даю опору для роста
+                  {t('services.consulting.subtitle')}
                 </p>
               </div>
             </div>
@@ -242,50 +242,50 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
               {/* Финансовое моделирование */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Финансовое моделирование
+                  {t('services.consulting.modeling.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Разработка с нуля от концепции до расчётов, сценарный анализ, ключевые метрики, выявление точек роста. Вы получаете инструмент, который помогает принимать решения.
+                  {t('services.consulting.modeling.description')}
                 </p>
               </div>
 
               {/* Аудит финансовой модели */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Аудит финансовой модели
+                  {t('services.consulting.audit.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Проверка финансовых моделей: логика, расчёты, сценарии, рекомендации по доработке. Вы добавите себе уверенности в понимании финансовых результатов вашего бизнеса.
+                  {t('services.consulting.audit.description')}
                 </p>
               </div>
 
               {/* Подготовка бизнес-плана */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Подготовка бизнес-плана
+                  {t('services.consulting.business_plan.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Разработка полного бизнес-плана нового или существующего бизнеса в соответствии с поставленными целями.
+                  {t('services.consulting.business_plan.description')}
                 </p>
               </div>
 
               {/* Подготовка к инвестициям */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Подготовка к инвестициям и сделкам M&A
+                  {t('services.consulting.investment.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Помощь в упаковке проекта для привлечения инвестиций: модель, питч, аргументы, структура сделки. Знаю, какие вопросы вам зададут — и как на них ответить.
+                  {t('services.consulting.investment.description')}
                 </p>
               </div>
 
               {/* Менторинг */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Менторинг и стратегическая поддержка
+                  {t('services.consulting.mentoring.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Формат диалога и совместной работы. Вы получаете обратную связь, «чистую голову» и помощь в структурировании задач, планов и решений.
+                  {t('services.consulting.mentoring.description')}
                 </p>
               </div>
 
@@ -294,7 +294,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                   onClick={() => toggleService('consulting')}
                   className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors duration-200"
                 >
-                  {expandedService === 'consulting' ? 'Свернуть' : 'Подробнее о консалтинге'}
+                  {expandedService === 'consulting' ? t('services.consulting.collapse') : t('services.consulting.details')}
                 </button>
               </div>
 
@@ -319,66 +319,47 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                     <div className="bg-gray-50 rounded-xl p-6 mb-8">
                       <div className="space-y-6 text-text-primary">
                         <p className="text-lg leading-relaxed">
-                          Работаю с предпринимателями, которым важно разобраться с финансовой стороной бизнеса: 
-                          увидеть и почувствовать свои цифры, понять потенциал, чтобы в итоге влиять на результат.
+                          {t('services.consulting.expanded.intro_paragraph1')}
                         </p>
                         
                         <p className="text-lg leading-relaxed">
-                          Каждый запрос уникален — и решение тоже. Включаюсь лично, при необходимости привлекаю 
-                          узкий круг экспертов.
+                          {t('services.consulting.expanded.intro_paragraph2')}
                         </p>
                       </div>
                     </div>
 
                     <h4 className="text-2xl font-bold text-brand-primary mb-6">
-                      Форматы работы
+                      {t('services.consulting.expanded.formats_title')}
                     </h4>
                     
                     <div className="space-y-6">
                       {[
                         {
-                          title: '1. Финансовое моделирование',
+                          title: t('services.consulting.expanded.services.modeling.title'),
                           items: [
-                            'Построение модели с нуля под запрос Клиента с необходимой детализацией и аналитикой',
-                            'Ключевые метрики, соответствующие целям, интерпретация, выявление точек роста, определение возможностей',
-                            'Сценарный анализ и поиск эффективных решений'
+                            t('services.consulting.expanded.services.modeling.items.0'),
+                            t('services.consulting.expanded.services.modeling.items.1'), 
+                            t('services.consulting.expanded.services.modeling.items.2')
                           ],
-                          result: 'Вы получаете инструмент, который дает основу для уверенных действий'
+                          result: t('services.consulting.expanded.services.modeling.result')
                         },
                         {
-                          title: '2. Аудит финансовой модели',
+                          title: t('services.consulting.expanded.services.audit.title'),
                           items: [
-                            'Проверка логики финансовой модели и обоснованности допущений',
-                            'Поиск слабых мест и расчетных ошибок',
-                            'Заключение по результатам оценки финансовой модели, рекомендации по улучшению'
+                            t('services.consulting.expanded.services.audit.items.0'),
+                            t('services.consulting.expanded.services.audit.items.1'),
+                            t('services.consulting.expanded.services.audit.items.2')
                           ],
-                          result: 'Вы получаете дополнительную уверенность при принятии решений, перед переговорами и привлечением инвестиций'
+                          result: t('services.consulting.expanded.services.audit.result')
                         },
                         {
-                          title: '3. Бизнес-планирование',
+                          title: t('services.consulting.expanded.services.business_planning.title'),
                           items: [
-                            'Подготовка полноценного бизнес-плана Проекта',
-                            'В зависимости от цели Клиента (принятие решения о реализации проекта, привлечение средств, определение стратегии развития) создание индивидуальной структуры бизнес-плана, более детальная проработка отдельных разделов, специальные дополнения',
-                            'Формирование подробной доказательной базы под допущения, используемые при создании финансовой модели, разработка операционного плана'
+                            t('services.consulting.expanded.services.business_planning.items.0'),
+                            t('services.consulting.expanded.services.business_planning.items.1'),
+                            t('services.consulting.expanded.services.business_planning.items.2')
                           ],
-                          result: 'Вы получаете готовый документ, который можно предоставить стейкхолдерам: партнёрам, инвесторам, государственным структурам'
-                        },
-                        {
-                          title: '4. Подготовка к инвестициям / M&A',
-                          items: [
-                            'Помощь в упаковке Проекта: финансовая модель, структура презентации, питч',
-                            'Поддержка на переговорах с потенциальными партнерами',
-                            'Сопровождение сделки в качестве третьей незаинтересованной стороны'
-                          ],
-                          result: 'Вы будете готовы к любому вопросу о бизнесе'
-                        },
-                        {
-                          title: '5. Менторинг',
-                          items: [
-                            '1:1. Разговор по делу — и по сути.',
-                            'Мы разбираемся с настоящими вопросами: чего вы хотите, как работает бизнес, что не работает и почему. Помогаю достичь ясности, увидеть инсайты и опорные точки, определить финансовые цели — личные и стратегические, и пути их достижения.'
-                          ],
-                          result: 'Идеально, когда нужно осмыслить бизнес в целом и выбрать вектор'
+                          result: t('services.consulting.expanded.services.business_planning.result')
                         }
                       ].map((service, index) => (
                         <div key={index} className="bg-gray-50 rounded-xl p-6">
@@ -444,10 +425,10 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
             <div className="mb-6">
               <div>
                 <h3 className="text-3xl font-bold text-brand-primary mb-2">
-                  3. Независимый директор / Финансовый директор
+                  {t('services.cfo.title')}
                 </h3>
                 <p className="text-lg text-brand-primary font-medium">
-                  Финансовый директор как партнер собственника. Выстрою финансовую архитектуру бизнеса и помогу в реализации эффективных сделок
+                  {t('services.cfo.subtitle')}
                 </p>
               </div>
             </div>
@@ -456,30 +437,30 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
               {/* Финансовый директор на проект */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Финансовый директор на проект
+                  {t('services.cfo.project_cfo.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Участвую как CFO на аутсорсинге — выстраиваю управленческий учёт, планирование, контроль, работу с метриками. Подключаюсь точечно или на долгий срок. Помогаю команде увидеть точки роста, ресурсы и управляемые риски. От цифр — к действиям.
+                  {t('services.cfo.project_cfo.description')}
                 </p>
               </div>
 
               {/* Сопровождение сделок */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Сопровождение сделок
+                  {t('services.cfo.deals.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Подготовим проект к инвестициям, разработаем стратегию и структуру сделки. Работаю в интересах компании — от идеи до закрытия сделки.
+                  {t('services.cfo.deals.description')}
                 </p>
               </div>
 
               {/* Независимый директор */}
               <div>
                 <h4 className="text-xl font-bold text-text-primary mb-3">
-                  Независимый директор, член экспертных и консультативных советов
+                  {t('services.cfo.board.title')}
                 </h4>
                 <p className="text-text-secondary leading-relaxed mb-4">
-                  Участвую в стратегическом управлении, обеспечивая объективную оценку, защиту интересов компании и поддержку в принятии ключевых решений.
+                  {t('services.cfo.board.description')}
                 </p>
               </div>
 
@@ -488,7 +469,7 @@ export function ServicesSection({ id = "services" }: ServicesSectionProps): Reac
                   onClick={() => toggleService('cfo')}
                   className="inline-flex items-center justify-center px-6 py-3 text-base font-medium text-white bg-brand-primary rounded-lg hover:bg-brand-primary-hover transition-colors duration-200"
                 >
-                  {expandedService === 'cfo' ? 'Свернуть' : 'Подробнее о поддержке бизнеса'}
+                  {expandedService === 'cfo' ? t('services.cfo.collapse') : t('services.cfo.details')}
                 </button>
               </div>
 
